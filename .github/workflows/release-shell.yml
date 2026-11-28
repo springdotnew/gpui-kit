@@ -46,7 +46,7 @@ jobs:
           - target: x86_64-apple-darwin
             run_on: macos-latest
           - target: x86_64-unknown-linux-gnu
-            run_on: ubuntu-latest
+            run_on: gcp-16vcpu-spot
           - target: x86_64-pc-windows-msvc
             run_on: windows-latest
     runs-on: ${{ matrix.run_on }}
@@ -131,7 +131,7 @@ jobs:
     name: Record the commit the binaries were built from
     needs: build
     if: ${{ github.event_name != 'push' && (github.event_name != 'pull_request' || github.event.label.name == 'release-shell') }}
-    runs-on: ubuntu-latest
+    runs-on: gcp-2vcpu-spot
     permissions:
       contents: write
     steps:

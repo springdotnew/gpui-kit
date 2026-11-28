@@ -6,7 +6,7 @@ on:
 jobs:
   publish_crate:
     name: Publish Crate
-    runs-on: ubuntu-latest
+    runs-on: gcp-16vcpu-spot
     steps:
       - uses: actions/checkout@v4
       - uses: actions-rust-lang/setup-rust-toolchain@v1
