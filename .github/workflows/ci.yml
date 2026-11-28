@@ -31,7 +31,7 @@ env:
 jobs:
   checks:
     name: Checks
-    runs-on: ubuntu-latest
+    runs-on: gcp-2vcpu-spot
     steps:
       - uses: actions/checkout@v4
       - name: Typo check
@@ -41,6 +41,10 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - name: gpui-pre is pinned exactly
         run: bun script/check-gpui-pin.ts
+      # The GARM image has no Rust toolchain; `cargo machete` needs cargo.
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          cache: false
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-machete@0.9.1
@@ -67,7 +71,7 @@ jobs:
 
   no-default-features:
     name: No default features
-    runs-on: ubuntu-latest
+    runs-on: gcp-16vcpu-spot
     steps:
       - uses: actions/checkout@v4
       - uses: actions-rust-lang/setup-rust-toolchain@v1
@@ -93,7 +97,7 @@ jobs:
           - target: aarch64-apple-darwin
             run_on: macos-latest
           - target: x86_64-linux-gnu
-            run_on: ubuntu-latest
+            run_on: gcp-16vcpu-spot
           - target: x86_64-windows-msvc
             run_on: windows-latest
     runs-on: ${{ matrix.run_on }}
@@ -146,7 +150,7 @@ jobs:
       # out of the default test set; select it with the same feature set so it
       # reuses the build above.
       - name: Install Linux offscreen renderer
-        if: ${{ matrix.run_on == 'ubuntu-latest' }}
+        if: ${{ matrix.run_on == 'gcp-16vcpu-spot' }}
         run: sudo apt-get install -y mesa-vulkan-drivers
       - name: UI rendering tests
         if: ${{ matrix.run_on != 'windows-latest' }}
@@ -160,7 +164,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        run_on: [ubuntu-latest, macos-latest, windows-latest]
+        run_on: [gcp-16vcpu-spot, macos-latest, windows-latest]
     runs-on: ${{ matrix.run_on }}
     defaults:
       run:
@@ -189,7 +193,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        run_on: [ubuntu-latest, macos-latest, windows-latest]
+        run_on: [gcp-16vcpu-spot, macos-latest, windows-latest]
     runs-on: ${{ matrix.run_on }}
     steps:
       - uses: actions/checkout@v4
@@ -207,7 +211,7 @@ jobs:
 
   gpui-fast-web:
     name: GPUI Fast (WebAssembly)
-    runs-on: ubuntu-latest
+    runs-on: gcp-16vcpu-spot
     steps:
       - uses: actions/checkout@v4
       - uses: actions-rust-lang/setup-rust-toolchain@v1
@@ -225,7 +229,7 @@ jobs:
 
   gpui-shell-core:
     name: GPUI Shell Core
-    runs-on: ubuntu-latest
+    runs-on: gcp-16vcpu-spot
     steps:
       - uses: actions/checkout@v4
       - uses: actions-rust-lang/setup-rust-toolchain@v1
@@ -256,7 +260,7 @@ jobs:
 
   gpui-shell-components:
     name: GPUI Shell Components
-    runs-on: ubuntu-latest
+    runs-on: gcp-16vcpu-spot
     steps:
       - uses: actions/checkout@v4
       - uses: actions-rust-lang/setup-rust-toolchain@v1
@@ -293,7 +297,7 @@ jobs:
           - target: aarch64-apple-darwin
             run_on: macos-latest
           - target: x86_64-linux-gnu
-            run_on: ubuntu-latest
+            run_on: gcp-16vcpu-spot
           - target: x86_64-windows-msvc
             run_on: windows-latest
     runs-on: ${{ matrix.run_on }}
@@ -308,6 +312,10 @@ jobs:
       - name: Install system dependencies
         if: ${{ matrix.run_on != 'windows-latest' }}
         run: script/bootstrap
+      # The GARM image has `python3` but no `python`.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
       - name: Verify Shell integration failure propagation
         shell: bash
         run: python script/tests/test_ci_shell.py
