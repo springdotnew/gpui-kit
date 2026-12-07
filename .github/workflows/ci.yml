@@ -31,7 +31,7 @@ env:
 jobs:
   checks:
     name: Checks
-    runs-on: ubuntu-latest
+    runs-on: play-2vcpu
     steps:
       - uses: actions/checkout@v4
       - name: Typo check
@@ -67,7 +67,7 @@ jobs:
 
   no-default-features:
     name: No default features
-    runs-on: ubuntu-latest
+    runs-on: play-2vcpu
     steps:
       - uses: actions/checkout@v4
       - uses: actions-rust-lang/setup-rust-toolchain@v1
@@ -207,7 +207,7 @@ jobs:
 
   gpui-fast-web:
     name: GPUI Fast (WebAssembly)
-    runs-on: ubuntu-latest
+    runs-on: play-2vcpu
     steps:
       - uses: actions/checkout@v4
       - uses: actions-rust-lang/setup-rust-toolchain@v1
@@ -225,7 +225,7 @@ jobs:
 
   gpui-shell-core:
     name: GPUI Shell Core
-    runs-on: ubuntu-latest
+    runs-on: play-2vcpu
     steps:
       - uses: actions/checkout@v4
       - uses: actions-rust-lang/setup-rust-toolchain@v1
@@ -256,7 +256,7 @@ jobs:
 
   gpui-shell-components:
     name: GPUI Shell Components
-    runs-on: ubuntu-latest
+    runs-on: play-2vcpu
     steps:
       - uses: actions/checkout@v4
       - uses: actions-rust-lang/setup-rust-toolchain@v1
